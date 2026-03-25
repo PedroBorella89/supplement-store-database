@@ -160,3 +160,24 @@ GO
 SELECT *
 FROM dbo.vw_revenue_by_month
 ORDER BY month_start;
+GO
+
+---------------------VIEW FATURAMENTO POR CLIENTE----------------------------------
+
+CREATE OR ALTER VIEW dbo.vw_customer_revenue
+AS
+SELECT
+  c.id,
+  c.full_name,
+  SUM(oi.quantity * oi.unit_price) AS total_spent
+FROM customers c  
+JOIN orders o
+  ON o.customer_id = c.id 
+JOIN order_items oi  
+  ON order_id = o.id 
+GROUP BY c.id, c.full_name
+GO
+
+SELECT id, full_name, total_spent
+FROM dbo.vw_customer_revenue
+ORDER BY total_spent DESC;
